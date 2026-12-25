@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harbor-runcrate"
+version = "0.1.0"
+description = "Runcrate cloud GPU and CPU VM environment provider for Harbor."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Runcrate", email = "hello@runcrate.ai" }]
+keywords = ["harbor", "runcrate", "gpu", "cloud", "sandbox", "evaluation", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "harbor>=0.31.0",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "pydantic>=2.10.0",
+]
+
+[project.urls]
+Homepage = "https://www.runcrate.ai"
+Repository = "https://github.com/runcrateai/harbor-runcrate"
+Issues = "https://github.com/runcrateai/harbor-runcrate/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.0.0",
+    "ruff>=0.15.0",
+    "ty>=0.0.49",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+harbor_runcrate = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = ["-v", "--tb=short"]
+markers = ["unit: fast unit tests without external dependencies"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["harbor_runcrate"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.src]
+include = ["src/harbor_runcrate"]
