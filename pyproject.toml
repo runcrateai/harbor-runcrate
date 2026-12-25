@@ -31,6 +31,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://www.runcrate.ai"
 Repository = "https://github.com/runcrateai/harbor-runcrate"
+Documentation = "https://www.runcrate.ai/docs/integrations/harbor"
 Issues = "https://github.com/runcrateai/harbor-runcrate/issues"
 
 [project.optional-dependencies]

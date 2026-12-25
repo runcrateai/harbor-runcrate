@@ -4,6 +4,8 @@ Run [Harbor](https://github.com/harbor-framework/harbor) agent evaluations and R
 
 `harbor-runcrate` implements Harbor's `BaseEnvironment` contract using Harbor's custom sandbox `import_path` mechanism (`harbor_runcrate:RuncrateEnvironment`) with zero extra vendor SDK dependencies beyond core `harbor` (`httpx`, `cryptography`, `pydantic`) and the OpenSSH client (`ssh`).
 
+Full setup guide and options reference: [Runcrate Harbor integration docs](https://www.runcrate.ai/docs/integrations/harbor).
+
 ## Features
 
 - **Single-container and multi-container Docker Compose tasks** via `ComposeServiceOpsMixin` and `DinDComposeOps`.
